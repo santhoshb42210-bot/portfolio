@@ -13,7 +13,11 @@ const portfolioData = {
   role: "Computer Science Engineering Student",
   intro:
     "Passionate about building innovative solutions, exploring technology and turning ideas into reality.",
-  profileImage: "/profile.jpg.webp", // put profile.jpg inside the "public" folder
+  <img
+  src="/Portfolio/profile.jpg.webp"
+  alt="My Profile"
+  className="profile-photo"
+/>, // put profile.jpg inside the "public" folder
 
   // About Me section
   about:
