@@ -83,7 +83,7 @@ profileImage: `${import.meta.env.BASE_URL}profile.jpg.webp`, // put profile.jpg 
   contact: {
     email: "santhoshb42210.@gmail.com",
     phone: "+91 7397655866",
-    github: "https://github.com/santhoshb42210.bot",
+    github: "https://github.com/santhoshb42210-bot",
     linkedin: "https://www.linkedin.com/in/santhosh-b-69578737a?utm_source=share_via&utm_content=profile&utm_medium=member_android",
   },
 };
