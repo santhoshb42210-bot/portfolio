@@ -13,7 +13,7 @@ const portfolioData = {
   role: "Computer Science Engineering Student",
   intro:
     "Passionate about building innovative solutions, exploring technology and turning ideas into reality.",
-profileImage: `${import.meta.env.BASE_URL}profile.jpg.webp`, // put profile.jpg inside the "public" folder
+  profileImage: `${import.meta.env.BASE_URL}profile.jpg.webp`, // put profile.jpg inside the "public" folder
 
   // About Me section
   about:
@@ -50,6 +50,18 @@ profileImage: `${import.meta.env.BASE_URL}profile.jpg.webp`, // put profile.jpg 
     cgpa: "8.65",
   },
 
+  // Certifications section
+  // "type" decides which group the card appears in:
+  // "NPTEL Certification" or "Diploma Course"
+  certifications: [
+    { icon: "🏅", title: "The Joy of Computing using Python", type: "NPTEL Certification" },
+    { icon: "🌍", title: "Sustainable Development Goals (SDG)", type: "NPTEL Certification" },
+    { icon: "🧠", title: "Data Structures", type: "NPTEL Certification" },
+    { icon: "📘", title: "Diploma in C", type: "Diploma Course" },
+    { icon: "📗", title: "Diploma in C++", type: "Diploma Course" },
+    { icon: "🐍", title: "Diploma in Python", type: "Diploma Course" },
+  ],
+
   // Projects section
   // Leave "link" as "" if the project has no link yet.
   projects: [
@@ -67,7 +79,7 @@ profileImage: `${import.meta.env.BASE_URL}profile.jpg.webp`, // put profile.jpg 
       description:
         "A simple calculator with interactive buttons and arithmetic operations.",
       tech: "HTML • CSS • JavaScript",
-      link: "",
+      link: "https://santhoshb42210-bot.github.io/mern-internship-javascript/",
     },
     {
       title: "To-Do Manager",
@@ -75,16 +87,16 @@ profileImage: `${import.meta.env.BASE_URL}profile.jpg.webp`, // put profile.jpg 
       // TODO: replace this placeholder with your own description and tech
       description: "Add a short description of your To-Do Manager here.",
       tech: "Add tech stack here",
-      link: "",
+      link: "https://santhoshb42210-bot.github.io/react-todo-manager/",
     },
   ],
 
   // Contact page (replace the placeholders with your real details)
   contact: {
-    email: "santhoshb42210.@gmail.com",
+    email: "santhosh.b42210@gmail.com",
     phone: "+91 7397655866",
     github: "https://github.com/santhoshb42210-bot",
-    linkedin: "https://www.linkedin.com/in/santhosh-b-69578737a?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    linkedin: "https://www.linkedin.com/in/santhosh-b-69578737a",
   },
 };
 
@@ -205,7 +217,7 @@ function ProjectCard({ project, index }) {
 
 /* =====================================================
    HOME PAGE
-   Hero, About, Skills, Education, Projects
+   Hero, About, Skills, Education, Certifications, Projects
    ===================================================== */
 function HomePage({ goToPage }) {
   const { education } = portfolioData;
@@ -336,6 +348,37 @@ function HomePage({ goToPage }) {
             <span>{education.semester} CGPA</span>
           </div>
         </div>
+      </section>
+
+      {/* ---------- CERTIFICATIONS ---------- */}
+      <section className="section" id="certifications">
+        <div className="section-heading reveal">
+          <span>Certifications</span>
+          <h2>Courses I Have Completed</h2>
+        </div>
+
+        {["NPTEL Certification", "Diploma Course"].map((group) => (
+          <div key={group}>
+            <h3 className="cert-group-title">{group}s</h3>
+            <div className="cert-grid">
+              {portfolioData.certifications
+                .filter((cert) => cert.type === group)
+                .map((cert, index) => (
+                  <div
+                    className="cert-card reveal"
+                    key={cert.title}
+                    style={{ "--delay": `${index * 0.1}s` }}
+                  >
+                    <div className="cert-icon">{cert.icon}</div>
+                    <div>
+                      <h3>{cert.title}</h3>
+                      <p>{cert.type}</p>
+                    </div>
+                  </div>
+                ))}
+            </div>
+          </div>
+        ))}
       </section>
 
       {/* ---------- PROJECTS ---------- */}
