@@ -7,6 +7,7 @@
   scroll-behavior: smooth;
 }
 
+/* DARK THEME: change these colours to restyle the whole site */
 :root {
   --background: #080914;
   --card: #111326;
@@ -28,17 +29,20 @@ a {
   text-decoration: none;
 }
 
+/* Visible keyboard focus */
+a:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
 .portfolio {
   overflow: hidden;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   background:
-    radial-gradient(
-      circle at 85% 20%,
-      rgba(108, 99, 255, 0.13),
-      transparent 30%
-    ),
+    radial-gradient(circle at 85% 20%, rgba(108, 99, 255, 0.13), transparent 30%),
     var(--background);
 }
 
@@ -48,7 +52,7 @@ a {
   justify-content: space-between;
   align-items: center;
   padding: 25px 8%;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   background: rgba(8, 9, 20, 0.85);
   position: sticky;
   top: 0;
@@ -82,7 +86,7 @@ a {
   color: var(--purple);
 }
 
-/* NEW: glow under the link of the current page */
+/* glow under the link of the current page */
 .nav-links a.active {
   text-shadow: 0 0 12px rgba(155, 77, 255, 0.6);
 }
@@ -103,15 +107,8 @@ a {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(
-      rgba(155, 77, 255, 0.04) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(155, 77, 255, 0.04) 1px,
-      transparent 1px
-    );
+    linear-gradient(rgba(155, 77, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(155, 77, 255, 0.04) 1px, transparent 1px);
   background-size: 50px 50px;
   mask-image: linear-gradient(to right, transparent, black);
   pointer-events: none;
@@ -141,11 +138,7 @@ a {
 }
 
 .hero h1 span {
-  background: linear-gradient(
-    90deg,
-    var(--purple),
-    var(--blue)
-  );
+  background: linear-gradient(90deg, var(--purple), var(--blue));
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -180,11 +173,7 @@ a {
 }
 
 .primary {
-  background: linear-gradient(
-    100deg,
-    var(--purple),
-    var(--blue)
-  );
+  background: linear-gradient(100deg, var(--purple), var(--blue));
   box-shadow: 0 0 25px rgba(155, 77, 255, 0.25);
 }
 
@@ -226,11 +215,7 @@ a {
   height: 300px;
   border-radius: 50%;
   padding: 8px;
-  background: linear-gradient(
-    135deg,
-    var(--purple),
-    var(--blue)
-  );
+  background: linear-gradient(135deg, var(--purple), var(--blue));
   box-shadow: 0 0 60px rgba(155, 77, 255, 0.3);
   position: relative;
   z-index: 2;
@@ -261,7 +246,7 @@ a {
 /* ---------- GENERAL SECTIONS ---------- */
 .section {
   padding: 90px 10%;
-  border-top: 1px solid rgba(255,255,255,0.06);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .section-heading {
@@ -366,7 +351,7 @@ a {
   box-shadow: 0 0 12px var(--purple);
 }
 
-/* ---------- EDUCATION (NEW) ---------- */
+/* ---------- EDUCATION ---------- */
 .education-card {
   display: flex;
   align-items: center;
@@ -435,6 +420,72 @@ a {
   margin-top: 4px;
 }
 
+/* ---------- CERTIFICATIONS ---------- */
+.cert-group-title {
+  max-width: 1000px;
+  margin: 0 auto 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #d5b8ff;
+}
+
+.cert-group-title:not(:first-of-type) {
+  margin-top: 45px;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.cert-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--purple);
+  box-shadow: 0 0 30px rgba(155, 77, 255, 0.25);
+}
+
+.cert-icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  border-radius: 14px;
+  background: rgba(155, 77, 255, 0.15);
+  transition: 0.4s ease;
+}
+
+.cert-card:hover .cert-icon {
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  box-shadow: 0 0 22px rgba(155, 77, 255, 0.5);
+}
+
+.cert-card h3 {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.cert-card p {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
 /* ---------- PROJECTS ---------- */
 .projects-grid {
   display: grid;
@@ -450,13 +501,6 @@ a {
   transition: 0.3s;
 }
 
-.project-card:hover {
-  transform: translateY(-8px);
-  border-color: var(--purple);
-  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
-}
-
-/* NEW: icon on the left, "Main/Mini Project" badge on the right */
 .project-top {
   display: flex;
   justify-content: space-between;
@@ -510,13 +554,12 @@ a {
   color: var(--purple);
 }
 
-/* NEW: shown when a project has no link yet */
 .project-link.disabled {
   color: var(--muted);
   cursor: not-allowed;
 }
 
-/* ---------- CONTACT PAGE (NEW) ---------- */
+/* ---------- CONTACT PAGE ---------- */
 .contact-page {
   flex: 1;
   text-align: center;
@@ -577,7 +620,7 @@ a {
 /* ---------- FOOTER ---------- */
 footer {
   padding: 30px 10%;
-  border-top: 1px solid rgba(255,255,255,0.06);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
   display: flex;
   justify-content: space-between;
   color: var(--muted);
@@ -611,7 +654,8 @@ footer {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .projects-grid {
+  .projects-grid,
+  .cert-grid {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -672,7 +716,8 @@ footer {
 
   .skills-grid,
   .projects-grid,
-  .contact-grid {
+  .contact-grid,
+  .cert-grid {
     grid-template-columns: 1fr;
   }
 
@@ -699,10 +744,8 @@ footer {
 
 /* =====================================================
    POLISH LAYER: glow, animation and smooth motion
-   (Everything below is new. It overrides the styles above.)
    ===================================================== */
 
-/* ---------- Keyframes (the animations) ---------- */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(30px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -790,7 +833,6 @@ footer {
 }
 
 /* ---------- Scroll reveal ---------- */
-/* Hidden until JavaScript adds the "visible" class */
 .reveal {
   opacity: 0;
 }
@@ -863,12 +905,7 @@ footer {
   left: -75%;
   width: 50%;
   height: 100%;
-  background: linear-gradient(
-    100deg,
-    transparent,
-    rgba(255, 255, 255, 0.35),
-    transparent
-  );
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
   transform: skewX(-20deg);
   transition: left 0.6s ease;
 }
@@ -900,19 +937,12 @@ footer {
   animation: floatY 6s ease-in-out infinite, glowPulse 4s ease-in-out infinite;
 }
 
-/* Spinning gradient ring around the photo */
 .image-glow::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    var(--purple),
-    var(--blue),
-    #38bdf8,
-    var(--purple)
-  );
+  background: conic-gradient(from 0deg, var(--purple), var(--blue), #38bdf8, var(--purple));
   z-index: -1;
   animation: spin 6s linear infinite;
 }
@@ -938,7 +968,6 @@ footer {
   z-index: 0;
 }
 
-/* Orbit rings rotate slowly, each with a glowing dot */
 .orbit {
   animation: spin 22s linear infinite;
 }
@@ -1014,7 +1043,6 @@ footer {
   transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-/* Gradient line that grows across the top on hover */
 .project-card::before {
   content: "";
   position: absolute;
@@ -1028,7 +1056,6 @@ footer {
   transition: transform 0.4s ease;
 }
 
-/* Soft glow in the corner on hover */
 .project-card::after {
   content: "";
   position: absolute;
@@ -1045,6 +1072,7 @@ footer {
 
 .project-card:hover {
   transform: translateY(-10px);
+  border-color: var(--purple);
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35), 0 0 30px rgba(155, 77, 255, 0.25);
 }
 
@@ -1083,7 +1111,6 @@ footer {
   box-shadow: 0 0 22px rgba(155, 77, 255, 0.5);
 }
 
-/* Tech names shown as small chips */
 .project-tech {
   display: flex;
   flex-wrap: wrap;
@@ -1099,7 +1126,6 @@ footer {
   font-size: 11px;
 }
 
-/* Keep the link at the bottom so all cards line up */
 .project-link {
   margin-top: auto;
   font-weight: 600;
@@ -1150,4 +1176,349 @@ footer {
   .reveal {
     opacity: 1;
   }
+}
+
+
+/* ===== Minimal monochrome black & white theme ===== */
+:root {
+  --background: #090909;
+  --card: #141414;
+  --purple: #ffffff;
+  --blue: #ffffff;
+  --text: #f7f7f7;
+  --muted: #b5b5b5;
+  --border: rgba(255, 255, 255, 0.14);
+}
+
+body {
+  background: #090909;
+  color: #f7f7f7;
+}
+
+.portfolio {
+  background: #090909;
+}
+
+.navbar {
+  background: rgba(9, 9, 9, 0.96);
+  border-bottom-color: rgba(255,255,255,.08);
+}
+
+.logo span,
+.nav-links a:hover,
+.nav-links a.active,
+.section-heading span,
+.code-icon,
+.project-link {
+  color: #ffffff;
+}
+
+.nav-links a.active { text-shadow: none; }
+.nav-links a::after { background: #ffffff; }
+
+.hero::before {
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+}
+
+.hero h1 { color: #f7f7f7; }
+.hero h1 span {
+  background: none;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  animation: none;
+}
+
+.hello {
+  border-color: rgba(255,255,255,.35);
+  color: #e5e5e5;
+}
+
+.primary,
+.project-card.featured .project-badge {
+  background: #ffffff;
+  color: #090909;
+  border-color: #ffffff;
+  box-shadow: none;
+}
+
+.primary:hover {
+  box-shadow: 0 8px 24px rgba(255,255,255,.08);
+}
+.primary::after { display: none; }
+
+.secondary { border-color: rgba(255,255,255,.35); }
+.secondary:hover {
+  background: rgba(255,255,255,.08);
+  box-shadow: none;
+}
+.social-links a:hover { color: #ffffff; }
+
+.image-glow {
+  background: #ffffff;
+  box-shadow: 0 0 28px rgba(255,255,255,.08);
+  animation: floatY 6s ease-in-out infinite;
+}
+.image-glow::before {
+  background: #ffffff;
+  animation: none;
+}
+.orbit, .orbit-two { border-color: rgba(255,255,255,.16); }
+.orbit::after, .orbit-two::after {
+  background: #ffffff;
+  box-shadow: 0 0 9px rgba(255,255,255,.25);
+}
+
+.section-heading h2::after {
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.about-card,
+.education-card,
+.skill-card,
+.cert-card,
+.project-card,
+.contact-card {
+  background: #141414;
+  border-color: rgba(255,255,255,.12);
+  box-shadow: none;
+}
+
+.about-card:hover,
+.education-card:hover,
+.skill-card:hover,
+.cert-card:hover,
+.contact-card:hover {
+  border-color: rgba(255,255,255,.38);
+  box-shadow: 0 10px 28px rgba(0,0,0,.28);
+}
+
+.skill-dot {
+  background: #ffffff;
+  box-shadow: none;
+  animation: none;
+}
+
+.education-icon,
+.cert-icon,
+.project-icon,
+.contact-icon {
+  background: #202020;
+  color: #ffffff;
+}
+
+.cgpa-box {
+  border-color: rgba(255,255,255,.35);
+  box-shadow: none;
+  animation: none;
+}
+.cgpa-box strong {
+  background: none;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+}
+
+.cert-group-title,
+.project-badge,
+.project-tech {
+  color: #e5e5e5;
+}
+
+.project-card {
+  background: #141414;
+}
+.project-card::before { background: #ffffff; }
+.project-card::after { display: none; }
+
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255,255,255,.4);
+  box-shadow: 0 12px 30px rgba(0,0,0,.3);
+}
+.project-card.featured {
+  border-color: rgba(255,255,255,.28);
+  box-shadow: none;
+}
+.project-card.featured .project-badge {
+  border-color: transparent;
+}
+.project-card:hover .project-icon {
+  background: #2a2a2a;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+.tech-chip {
+  background: #202020;
+  border-color: rgba(255,255,255,.14);
+  color: #e5e5e5;
+}
+
+.contact-card:hover .contact-icon {
+  background: #2a2a2a;
+  box-shadow: none;
+}
+
+.portfolio::before,
+.portfolio::after {
+  background: #ffffff;
+  opacity: .025;
+  animation: none;
+}
+
+.photo-initial { color: #ffffff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 span { animation: none; }
+}
+
+
+/* Dark mode + electric accents (cyan and violet) */
+:root {
+  --electric: #00e5ff;
+  --electric-violet: #8b5cf6;
+  --page-bg: #080b12;
+  --card-bg: #111827;
+  --text-main: #f8fafc;
+  --text-muted: #a7b0c0;
+}
+
+.portfolio {
+  background: var(--page-bg);
+  color: var(--text-main);
+}
+.portfolio::before {
+  background: radial-gradient(circle, rgba(0,229,255,.12), transparent 62%);
+  opacity: .65;
+}
+.portfolio::after {
+  background: radial-gradient(circle, rgba(139,92,246,.12), transparent 62%);
+  opacity: .6;
+}
+
+.nav-links a::after,
+.section-heading h2::after,
+.project-card::before {
+  background: var(--electric);
+}
+.nav-links a:hover,
+.social-links a:hover,
+.cert-group-title,
+.project-badge,
+.project-tech {
+  color: var(--electric);
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg, var(--electric), #ffffff 52%, var(--electric-violet));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.hero::before {
+  background-image:
+    linear-gradient(rgba(0,229,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,.035) 1px, transparent 1px);
+}
+.hello {
+  border-color: rgba(0,229,255,.4);
+  color: var(--electric);
+  background: rgba(0,229,255,.06);
+}
+.primary,
+.project-card.featured .project-badge {
+  background: var(--electric);
+  color: #061018;
+  border-color: var(--electric);
+  box-shadow: 0 0 18px rgba(0,229,255,.18);
+}
+.primary:hover {
+  box-shadow: 0 0 28px rgba(0,229,255,.3);
+}
+.secondary {
+  border-color: rgba(0,229,255,.45);
+}
+.secondary:hover {
+  background: rgba(0,229,255,.08);
+  border-color: var(--electric);
+}
+
+.about-card,
+.education-card,
+.skill-card,
+.cert-card,
+.project-card,
+.contact-card {
+  background: var(--card-bg);
+  border-color: rgba(148,163,184,.16);
+}
+.about-card:hover,
+.education-card:hover,
+.skill-card:hover,
+.cert-card:hover,
+.contact-card:hover {
+  border-color: rgba(0,229,255,.42);
+  box-shadow: 0 10px 30px rgba(0,229,255,.06);
+}
+.skill-dot {
+  background: var(--electric);
+  box-shadow: 0 0 10px rgba(0,229,255,.45);
+}
+.education-icon,
+.cert-icon,
+.project-icon,
+.contact-icon {
+  background: rgba(0,229,255,.09);
+  color: var(--electric);
+}
+.cgpa-box {
+  border-color: rgba(0,229,255,.35);
+  box-shadow: 0 0 20px rgba(0,229,255,.06);
+}
+.cgpa-box strong {
+  background: linear-gradient(90deg, var(--electric), #ffffff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.project-card.featured {
+  border-color: rgba(0,229,255,.32);
+  box-shadow: 0 0 24px rgba(0,229,255,.05);
+}
+.project-card:hover {
+  border-color: rgba(0,229,255,.48);
+  box-shadow: 0 12px 32px rgba(0,229,255,.07);
+}
+.project-card:hover .project-icon,
+.contact-card:hover .contact-icon {
+  background: rgba(0,229,255,.14);
+  color: var(--electric);
+  box-shadow: 0 0 18px rgba(0,229,255,.1);
+}
+.tech-chip {
+  background: rgba(0,229,255,.06);
+  border-color: rgba(0,229,255,.16);
+  color: #c9faff;
+}
+.orbit, .orbit-two {
+  border-color: rgba(0,229,255,.16);
+}
+.orbit::after, .orbit-two::after {
+  background: var(--electric);
+  box-shadow: 0 0 12px rgba(0,229,255,.65);
+}
+.image-glow {
+  background: var(--electric-violet);
+  box-shadow: 0 0 32px rgba(139,92,246,.18);
+}
+.image-glow::before {
+  background: var(--electric);
+}
+.photo-initial {
+  color: var(--electric);
 }
